@@ -1,13 +1,14 @@
 /* 
-   Images load automatically from  images/[project title]/1.jpg ... 6.jpg
-   (folder name = project title, exactly as written below). Missing numbers
-   are skipped. Optional per project:
-   folder: a different folder name than the title
-   images: a path in a slot overrides the automatic image for that slot
+   Each project lists its own image and video files, in the order shown.
+   Listing every file means the browser asks only for files that exist,
+   which makes the page load faster. To add or reorder, edit the list.
+   (An empty "" slot still works the old way: it tries
+   images/[project title]/[slot number].jpg, .png, .webp, .jpeg, then videos.)
+   Optional per project:
+   folder: a different folder name than the title (for "" slots)
    link:   a full web address (https://...) shows a "Project link"
-   Videos work the same way: a slot can be 3.mp4 instead of 3.jpg. They play
-   muted and looping while on screen; click one to pause or resume it.
-   (Set the file types to try in IMAGE_EXTS / VIDEO_EXTS just below.) */
+   Videos (.mp4) play muted and looping while on screen; click one to pause
+   or resume it. Keep images about 1600px tall at most so pages stay light. */
 var IMAGE_EXTS = ["jpg", "png", "webp", "jpeg"];
 var VIDEO_EXTS = ["mp4", "MP4", "mov"]; // MP4 = capital letters, for hosts that care
 
@@ -17,7 +18,14 @@ var PROJECTS = [
 		members: ["Fiona Wang", "Amy Liu"],
 		description:
 			"An alphabet drawn by voice, shaped by the singer’s pitch and volume.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Vocalphabet/1.mp4",
+			"images/Vocalphabet/2.jpg",
+			"images/Vocalphabet/3.jpg",
+			"images/Vocalphabet/4.png",
+			"images/Vocalphabet/5.png",
+			"images/Vocalphabet/6.jpg",
+		],
 		caption: "",
 		link: "https://wangfiona.github.io/music-alphabet/",
 	},
@@ -26,7 +34,13 @@ var PROJECTS = [
 		members: ["McKinley Keel-Atkins", "Jolyn He"],
 		description:
 			"A device that turns touch into a written alphabet, one letter at a time. Press the button, and a letter appears. Press again, and the next follows. But how does it work? The answer stays sealed inside the black box.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Black%20Box/1.mp4",
+			"images/Black%20Box/2.jpg",
+			"images/Black%20Box/3.jpg",
+			"images/Black%20Box/4.jpg",
+			"images/Black%20Box/5.jpg",
+		],
 		caption: "",
 		link: "",
 	},
@@ -35,7 +49,14 @@ var PROJECTS = [
 		members: ["Colin Kim", "Joshua Rivera"],
 		description:
 			"A typeface woven from twigs and birdsong. A live feed of natural bird sounds algorithmically builds a nest, and typing takes twigs from that nest and manifests them in letters.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Nestype/1.png",
+			"images/Nestype/2.png",
+			"images/Nestype/3.png",
+			"images/Nestype/4.png",
+			"images/Nestype/5.png",
+			"images/Nestype/6.png",
+		],
 		caption: "",
 		link: "https://joshua-rc.github.io/4053FinalB/song-nest/",
 	},
@@ -44,7 +65,13 @@ var PROJECTS = [
 		members: ["Betul Serra Tulu", "Keira Boone"],
 		description:
 			"An alphabet written in candle smoke. Each letter is a wisp captured from a rising plume, lifted from its backdrop with its delicate edges intact, and preserved as it drifts away from the flame.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/wisp/1.png",
+			"images/wisp/2.png",
+			"images/wisp/3.png",
+			"images/wisp/4.png",
+			"images/wisp/5.png",
+		],
 		caption: "",
 		link: "https://tinyurl.com/wisp26",
 	},
@@ -53,7 +80,14 @@ var PROJECTS = [
 		members: ["Ashley Lam", "Vivian Guo"],
 		description:
 			"A drawing tool that combines identity with letter forms to create an individualized type specimen based on the fingerprint of each user.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Fingerprint%20Type/1.png",
+			"images/Fingerprint%20Type/2.png",
+			"images/Fingerprint%20Type/3.png",
+			"images/Fingerprint%20Type/4.png",
+			"images/Fingerprint%20Type/5.png",
+			"images/Fingerprint%20Type/6.png",
+		],
 		caption: "",
 		link: "https://tinyurl.com/fingerprint-type",
 	},
@@ -78,7 +112,14 @@ var PROJECTS = [
 		members: ["Natalie Tan", "Jessica Meza Sanchez"],
 		description:
 			"Choros is a collection of typefaces that translates bodily movements into letterforms. Drawing from five dance styles (Ballet Jazz, House, Locking, Krumping, and Waacking), it explores how distinct movement vocabularies and qualities such as sharpness, roundness, fluidity, and angularity shape each alphabet’s typographic identity.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Choros/1.mp4",
+			"images/Choros/2.mp4",
+			"images/Choros/3.mp4",
+			"images/Choros/4.mp4",
+			"images/Choros/5.mp4",
+			"images/Choros/6.mp4",
+		],
 		caption: "",
 		link: "https://tinyurl.com/chorostype",
 	},
@@ -87,7 +128,12 @@ var PROJECTS = [
 		members: ["Jingjin Shi", "Remington Kim"],
 		description:
 			"A font vertically and horizontally decomposed, representing notes and creating a new form of sound-based communication. It takes a user-created set of 8 vertical lines, with sections of varying line-width, and maps them into notes on an octave starting at middle C.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/StrumType/1.PNG",
+			"images/StrumType/2.png",
+			"images/StrumType/3.png",
+			"images/StrumType/4.png",
+		],
 		caption: "",
 		link: "https://remingtonkim.github.io/strumtype/",
 	},
@@ -96,7 +142,14 @@ var PROJECTS = [
 		members: ["Christian Tavera", "Emily Pan"],
 		description:
 			"A modular spray-can attachment that enters the user into the stylistic history of graffiti through interchangeable acrylic stencils.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Aerocil/1.jpg",
+			"images/Aerocil/2.jpg",
+			"images/Aerocil/3.jpg",
+			"images/Aerocil/4.jpg",
+			"images/Aerocil/5.jpg",
+			"images/Aerocil/6.jpg",
+		],
 		caption: "",
 		link: "",
 	},
@@ -105,7 +158,11 @@ var PROJECTS = [
 		members: ["Serena X. Sara", "Alana L. Power"],
 		description:
 			"An interactive physical tool for constructing letterforms from primitive geometries within a basic grid system. Using a template and a handheld grid, users can insert rubber stamps in various combinations and orientations to create their own letterforms. The system provides enough constraint to promote visual cohesion while allowing for creative freedom and diversity in the resulting designs.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/A%20%5BStamping%5D%20Tool%20for%20Letters/1.jpg",
+			"images/A%20%5BStamping%5D%20Tool%20for%20Letters/2.jpg",
+			"images/A%20%5BStamping%5D%20Tool%20for%20Letters/3.jpg",
+		],
 		caption: "",
 		link: "",
 	},
@@ -114,7 +171,14 @@ var PROJECTS = [
 		members: ["Juliana K. Chinzorig", "Alianis Lopez"],
 		description:
 			"An interactive tool for creating letterforms within physical public transportation systems, showing the total distance and time to travel. Metro Type is part type design and part city guide, a way to explore a place by spelling your way through it.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Metro%20Type/1.mp4",
+			"images/Metro%20Type/2.jpg",
+			"images/Metro%20Type/3.jpg",
+			"images/Metro%20Type/4.jpg",
+			"images/Metro%20Type/5.jpg",
+			"images/Metro%20Type/6.jpg",
+		],
 		caption: "",
 		link: "https://tinyurl.com/metro-type",
 	},
