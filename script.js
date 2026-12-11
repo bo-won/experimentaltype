@@ -22,6 +22,15 @@ var PROJECTS = [
 		link: "https://wangfiona.github.io/music-alphabet/",
 	},
 	{
+		title: "Black Box",
+		members: ["McKinley Keel-Atkins", "Jolyn He"],
+		description:
+			"A device that turns touch into a written alphabet, one letter at a time. Press the button, and a letter appears. Press again, and the next follows. But how does it work? The answer stays sealed inside the black box.",
+		images: ["", "", "", "", "", ""],
+		caption: "",
+		link: "",
+	},
+	{
 		title: "Nestype",
 		members: ["Colin Kim", "Joshua Rivera"],
 		description:
@@ -53,7 +62,14 @@ var PROJECTS = [
 		members: ["Lanie Dela Pena", "Chengyu Li"],
 		description:
 			"Hidden in Plain Light is a drawing tool made from 3D-printed structures that project letterform shadows when illuminated by a point light source. Rotating the light source 90 degrees reveals a second letter. Though the 13 structures appear like gibberish from the front, two light sources reveal coherent, hidden letterforms.",
-		images: ["", "", "", "", "", ""],
+		images: [
+			"images/Hidden%20in%20Plain%20Light/2.jpg",
+			"images/Hidden%20in%20Plain%20Light/3.jpeg",
+			"images/Hidden%20in%20Plain%20Light/4.jpg",
+			"images/Hidden%20in%20Plain%20Light/5.jpeg",
+			"images/Hidden%20in%20Plain%20Light/6.jpeg",
+			"images/Hidden%20in%20Plain%20Light/1.jpg",
+		],
 		caption: "",
 		link: "",
 	},
@@ -101,15 +117,6 @@ var PROJECTS = [
 		images: ["", "", "", "", "", ""],
 		caption: "",
 		link: "https://tinyurl.com/metro-type",
-	},
-	{
-		title: "Black Box",
-		members: ["McKinley Keel-Atkins", "Jolyn He"],
-		description:
-			"A device that turns touch into a written alphabet, one letter at a time. Press the button, and a letter appears. Press again, and the next follows. But how does it work? The answer stays sealed inside the black box.",
-		images: ["", "", "", "", "", ""],
-		caption: "",
-		link: "",
 	},
 ];
 
@@ -169,27 +176,22 @@ PROJECTS.forEach(function (p, k) {
 		n +
 		'">' +
 		'<div class="col c1">' +
-		"<div>" +
-		n +
-		" / " +
-		pad(PROJECTS.length) +
-		"</div>" +
 		'<div class="title">' +
 		esc(p.title) +
 		"</div>" +
-		'<div class="group">Group: ' +
+		'<div class="group">By ' +
 		names +
 		"</div>" +
+		'<p class="desc">' +
+		esc(p.description) +
+		"</p>" +
 		(p.link && /^https?:\/\//i.test(p.link)
 			? '<div class="link"><a href="' +
 				esc(p.link) +
 				'" target="_blank" rel="noopener">Project link ↗</a></div>'
 			: "") +
 		"</div>" +
-		'<div class="col c2"><p>' +
-		esc(p.description) +
-		"</p></div>" +
-		'<div class="col c35"><div class="gallery">' +
+		'<div class="col c25"><div class="gallery">' +
 		figs +
 		"</div>" +
 		'<div class="cap">' +
@@ -198,6 +200,21 @@ PROJECTS.forEach(function (p, k) {
 		"</article>";
 });
 document.getElementById("projects").innerHTML = out;
+
+/* Table of contents at the top: one numbered entry per group, linking to its project */
+var toc = document.getElementById("toc");
+if (toc)
+	toc.innerHTML = PROJECTS.map(function (p, k) {
+		return (
+			'<li><a href="#p' +
+			pad(k + 1) +
+			'"><span class="n">' +
+			pad(k + 1) +
+			"</span><span>" +
+			p.members.map(esc).join(" &amp; ") +
+			"</span></a></li>"
+		);
+	}).join("");
 
 /* Troubleshooting: open the page with ?debug on the end of the address
    (e.g. index.html?debug) and look in the browser console. */
