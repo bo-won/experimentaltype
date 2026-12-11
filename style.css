@@ -54,6 +54,7 @@ a:hover { text-decoration: underline; }
 .intro .col { border-top: 0; padding-top: 0; }
 
 /* table of contents: two columns inside grid columns 4–5 */
+.toc { font-size: 13px; }
 .toc ol { list-style: none; columns: 2; column-gap: 11px; }
 .toc li { break-inside: avoid; }
 .toc a { display: flex; }
